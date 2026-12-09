@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 **Features**
 
 - Support Puppet 9 and OpenVox 8/9: `metadata.json` now declares `puppet >= 8.0.0 < 10.0.0` and `openvox >= 8.19.0 < 10.0.0`
+- Run the test suite on Ruby 3.4; the `syslog` gem (no longer a default gem since Ruby 3.4) is added to the `Gemfile` as Puppet requires it
 
 **Bugfixes**
 

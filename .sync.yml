@@ -18,5 +18,13 @@ appveyor.yml:
   paths:
     - '/.vscode/'
     - '/.devcontainer/'
+Gemfile:
+  optional:
+    ':development':
+      # syslog is no longer a default gem since Ruby 3.4; Puppet's posix feature
+      # detection requires it ("Cannot determine basic system flavour")
+      - gem: syslog
+        version: '~> 0.3'
+        condition: "Gem::Requirement.create(['>= 3.4.0']).satisfied_by?(Gem::Version.new(RUBY_VERSION.dup))"
 spec/spec_helper.rb:
   coverage_report: true
