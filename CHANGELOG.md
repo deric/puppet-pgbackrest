@@ -9,6 +9,12 @@ All notable changes to this project will be documented in this file.
 - `manage_dbuser` no longer manages the PostgreSQL superuser: with the default `db_user` (`postgres`) the role was altered on every catalog run (`NOSUPERUSER`, `NOCREATEDB`, `NOCREATEROLE`) and its password overwritten. Managing `postgres` as a backup role is now refused, and `manage_dbuser` defaults to `true` only when a dedicated `db_user` is configured
 - The backup role's password is hashed with the configured `password_encryption`, so it matches the auth method used in the generated `pg_hba` rule
 
+**Dependencies**
+
+- Declare `puppetlabs/cron_core` (`>= 1.2.0 < 3.0.0`), required for the exported `cron` resources
+- Drop `puppetlabs/concat` and `puppet/systemd` from `metadata.json`; the module does not use them directly, they are only transitive dependencies of `puppetlabs/postgresql`
+- Require `puppetlabs/postgresql >= 10.0.1`, which fixes `postgresql::postgresql_password()` used to hash the backup role's password
+
 ## Release 1.0.0 [2026-08-21]
 
 **Features**
