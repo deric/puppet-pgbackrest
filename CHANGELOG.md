@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+**Features**
+
+- Support Puppet 9 and OpenVox 8/9: `metadata.json` now declares `puppet >= 8.0.0 < 10.0.0` and `openvox >= 8.19.0 < 10.0.0`
+
 **Bugfixes**
 
 - `manage_dbuser` no longer manages the PostgreSQL superuser: with the default `db_user` (`postgres`) the role was altered on every catalog run (`NOSUPERUSER`, `NOCREATEDB`, `NOCREATEROLE`) and its password overwritten. Managing `postgres` as a backup role is now refused, and `manage_dbuser` defaults to `true` only when a dedicated `db_user` is configured

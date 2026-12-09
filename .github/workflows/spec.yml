@@ -45,7 +45,7 @@ jobs:
 
     name: "Ruby ${{ matrix.ruby }} - Puppet ${{ matrix.puppet }}"
     env:
-      PUPPET_VERSION: ${{ matrix.puppet }}
+      PUPPET_GEM_VERSION: ${{ matrix.puppet }}
     steps:
       - uses: actions/checkout@v7
       - name: Install Ruby ${{ matrix.ruby }}
